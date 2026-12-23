@@ -13,6 +13,7 @@
 //   after   : wait until these layers are done
 //   delay   : extra wait in seconds (ink and rise only)
 //   speed   : speed multiplier, scale: brush size multiplier
+//   wipeTime: seconds for the one-sweep reveal used on phones
 //   maxRow  : tallest strip one brush sweep covers, in px
 //   count   : numbers inside count up
 //   drop    : drop the taped print in before painting
@@ -20,8 +21,8 @@ export const PLAN = [
   {
     section: '.hero',
     items: [
-      { s: '.print-sketch', mode: 'box', drop: true, maxRow: 80, speed: 1.3 },
-      { s: '.print-color', mode: 'box', after: '.print-sketch', maxRow: 80, speed: 1.2 },
+      { s: '.print-sketch', mode: 'box', drop: true, maxRow: 80, speed: 0.8, wipeTime: 1.5 },
+      { s: '.print-color', mode: 'box', after: '.print-sketch', maxRow: 80, speed: 0.75, wipeTime: 1.6 },
       { s: '.badge', rise: true },
       { s: '.hero .label', rise: true },
       { s: '.hero-name', ink: 'heading', speed: 0.55 },

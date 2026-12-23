@@ -9,6 +9,7 @@ import { mockup } from './mockups.js';
 import { startMotion } from './motion.js';
 import { setupContact } from './contact.js';
 import { setupTheme } from './theme.js';
+import { setupPhotoRub } from './photo-rub.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -106,6 +107,7 @@ watch(document.querySelector('.hero-actions'), 'hero');
 watch($('contact'), 'contact');
 
 setupTheme();
+setupPhotoRub();
 
 $('year').textContent = new Date().getFullYear();
 

@@ -348,7 +348,7 @@ export function createPainter({ lenis } = {}) {
     const st = { p: 0 };
     await tween(st, {
       p: 100,
-      duration: spec.mode === 'box' ? 0.9 : 0.6,
+      duration: spec.wipeTime ?? (spec.mode === 'box' ? 0.9 : 0.6),
       ease: 'power2.inOut',
       onUpdate: () => (el.style.clipPath = `inset(0 ${(100 - st.p).toFixed(2)}% 0 0)`),
     });
