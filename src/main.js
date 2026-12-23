@@ -1,7 +1,10 @@
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/instrument-sans';
 import './styles/base.css';
 import './styles/sections.css';
 import site from './data/site.json';
 import { mockup, sketchScene } from './mockups.js';
+import { startMotion } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -11,7 +14,7 @@ $('stats').innerHTML = site.stats
     (s) => `
     <li class="stat">
       <span class="stat-icon" aria-hidden="true">✦</span>
-      <span class="stat-value">${s.value}</span>
+      <span class="stat-value" data-count="${s.value}">${s.value}</span>
       <span class="stat-label">${s.label}</span>
     </li>`
   )
@@ -57,7 +60,7 @@ $('journey-list').innerHTML = site.journey
     <li class="entry">
       <span class="entry-when">${j.when}</span>
       <div>
-        <h3 class="entry-title">${j.title} <span class="entry-where">· ${j.where}</span></h3>
+        <h3 class="entry-title"><span class="entry-name">${j.title}</span> <span class="entry-where">· ${j.where}</span></h3>
         <p class="entry-line">${j.line}</p>
       </div>
     </li>`
@@ -115,3 +118,5 @@ form.addEventListener('submit', async (e) => {
 });
 
 $('year').textContent = new Date().getFullYear();
+
+startMotion();

@@ -1,0 +1,117 @@
+/* Until the painter is ready, keep the page content hidden so nothing flashes. */
+.paint-on:not(.paint-ready) main {
+  visibility: hidden;
+}
+.paint-on [data-drop] {
+  opacity: 0;
+}
+
+body {
+  position: relative;
+}
+
+.brush-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.brush {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+.brush-svg {
+  position: absolute;
+  left: -8px;
+  top: -102px;
+  max-width: none; /* the global svg rule would squash it to its 0px-wide parent */
+  transform-origin: 8px 102px;
+  filter: drop-shadow(1px 2px 1.5px rgba(43, 20, 22, 0.14));
+}
+
+/* Status bar */
+.paint-hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid rgba(43, 20, 22, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 251, 244, 0.92);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(43, 20, 22, 0.08);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  animation: hud-pulse 1s ease-in-out infinite;
+}
+.paint-hud.is-idle .hud-dot {
+  animation: none;
+  background: var(--sage);
+}
+.hud-sep,
+.hud-layers {
+  color: var(--sage-deep);
+}
+.hud-btn {
+  padding: 4px 10px;
+  border: 1px solid rgba(43, 20, 22, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px var(--font-body);
+  color: var(--ink);
+  cursor: pointer;
+}
+.hud-btn:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+}
+.hud-btn[hidden] {
+  display: none;
+}
+
+@keyframes hud-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 620px) {
+  .paint-hud {
+    left: 10px;
+    bottom: 10px;
+    font-size: 11px;
+  }
+  .hud-sep,
+  .hud-layers {
+    display: none;
+  }
+}
+
+/* Letter-by-letter headings: the real text stays for screen readers, the SVG shows. */
+.lettered {
+  color: transparent !important;
+}
+.letters {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}

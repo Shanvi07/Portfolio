@@ -10,8 +10,8 @@
   --ink: #2b1416;
 
   /* Fonts: one display face, one text face, from the same grotesque family tree */
-  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
-  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
 
   /* Type scale */
   --fs-label: 11px;
@@ -31,10 +31,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -65,7 +61,7 @@ h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-variation-settings: 'wdth' 85;
+  font-variation-settings: 'wdth' 85, 'opsz' 96;
   letter-spacing: -0.025em;
   line-height: 0.95;
 }

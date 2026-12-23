@@ -10,12 +10,12 @@
     <meta property="og:title" content="Shanvi Pandey · Full stack developer" />
     <meta property="og:description" content="React and Node.js developer. Projects, journey and contact." />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <script>
+      // Hide paintable content until the painter is ready, unless motion is reduced.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('paint-on');
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -45,9 +45,12 @@
           <ul class="stats" id="stats"></ul>
         </div>
 
-        <figure class="print">
+        <figure class="print" data-drop>
           <span class="tape" aria-hidden="true"></span>
-          <img src="/images/shanvi.webp" alt="Portrait of Shanvi Pandey" width="941" height="1672" />
+          <div class="print-photo">
+            <img class="print-sketch" src="/images/me-sketch.webp" alt="" width="900" height="900" />
+            <img class="print-color" src="/images/me-color.webp" alt="Illustrated portrait of Shanvi Pandey" width="900" height="900" />
+          </div>
         </figure>
 
         <p class="hero-word" aria-hidden="true">Portfolio</p>
@@ -68,6 +71,7 @@
 
       <!-- Projects -->
       <section class="section projects" id="projects">
+        <div class="projects-bg" aria-hidden="true"></div>
         <div class="wrap">
           <p class="label label-dark">— Selected work</p>
           <h2 class="heading">Projects</h2>
@@ -120,7 +124,7 @@
                 <a id="github-link" href="#" target="_blank" rel="noopener">Shanvi07</a>
               </li>
             </ul>
-            <a class="btn btn-primary" href="/Shanvi_Pandey_Resume.pdf" download>Download résumé <span class="btn-arrow" aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary contact-cta" href="/Shanvi_Pandey_Resume.pdf" download>Download résumé <span class="btn-arrow" aria-hidden="true">↓</span></a>
           </div>
 
           <form class="contact-form" id="contact-form" method="POST">
@@ -146,7 +150,7 @@
 
     <footer class="footer">
       <p>© <span id="year"></span> Shanvi Pandey</p>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top" data-brush-rest>Back to top ↑</a>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

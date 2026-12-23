@@ -104,12 +104,18 @@
   box-shadow: 0 2px 4px rgba(43, 20, 22, 0.06), 0 18px 40px rgba(43, 20, 22, 0.12);
   transform: rotate(3deg);
 }
-.print img {
+.print-photo {
+  position: relative;
+  aspect-ratio: 1;
+  background: #f6eee2;
+  overflow: hidden;
+}
+.print-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
 }
 .tape {
   position: absolute;
@@ -130,7 +136,7 @@
   text-align: center;
   font-family: var(--font-display);
   font-weight: 800;
-  font-variation-settings: 'wdth' 80;
+  font-variation-settings: 'wdth' 80, 'opsz' 96;
   font-size: clamp(110px, 21vw, 330px);
   line-height: 0.8;
   letter-spacing: -0.04em;
@@ -177,6 +183,13 @@
 
 /* ---------- Projects ---------- */
 .projects {
+  position: relative;
+  isolation: isolate;
+}
+.projects-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--sage);
 }
 .project-grid {
@@ -313,16 +326,78 @@
   background-size: 100% 32px;
   box-shadow: 0 18px 40px rgba(43, 20, 22, 0.1);
 }
-.notebook::before {
+.notebook {
+  --margin: 68px;
+  --progress: 1; /* 0..1, set while scrolling: how far the timeline has drawn */
+}
+.notebook::before,
+.notebook::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 68px;
+  left: var(--margin);
   width: 1.5px;
   background: rgba(121, 11, 19, 0.35);
 }
+/* the timeline: a stronger line that draws down the margin as you scroll */
+.notebook::after {
+  width: 2px;
+  margin-left: -0.25px;
+  background: var(--burgundy);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+/* a dot on the margin for each entry, filled once the line reaches it */
+.entry::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: calc(var(--margin) - 96px - 5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--burgundy);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.entry.reached::before {
+  background: var(--burgundy);
+  transform: scale(1.1);
+}
+
+/* highlighter stroke behind the title on hover */
+.entry-name {
+  position: relative;
+  z-index: 0;
+}
+.entry-name::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -4px;
+  right: -4px;
+  bottom: 0.08em;
+  height: 0.42em;
+  border-radius: 3px 6px 4px 5px;
+  background: rgba(157, 168, 152, 0.55);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.entry:hover .entry-name::after {
+  transform: scaleX(1);
+}
+/* phones have no hover: the highlight sweeps in when the timeline reaches the entry */
+@media (hover: none) {
+  .entry.reached .entry-name::after {
+    transform: scaleX(1);
+  }
+}
 .entry {
+  position: relative;
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 24px;
@@ -382,7 +457,7 @@
 .contact-rows a {
   font-weight: 500;
   text-decoration: none;
-  word-break: break-all;
+  white-space: nowrap; /* keep the email on one line */
 }
 .contact-rows a:hover {
   color: var(--burgundy);
@@ -498,8 +573,22 @@
   .notebook {
     padding: 24px 20px 24px 48px;
   }
-  .notebook::before {
-    left: 30px;
+  .notebook {
+    --margin: 30px;
+  }
+  .contact-rows li {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .contact-key {
+    width: 60px;
+  }
+  .contact-rows a {
+    font-size: 14px;
+  }
+  .entry::before {
+    left: calc(var(--margin) - 48px - 5px);
+    top: 18px;
   }
   .entry {
     grid-template-columns: 1fr;
