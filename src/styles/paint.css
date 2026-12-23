@@ -115,3 +115,15 @@ body {
   overflow: visible;
   pointer-events: none;
 }
+
+/* Phones: drop the effects that are costly to redraw while scrolling. */
+.lite {
+  scroll-behavior: smooth;
+}
+.lite .brush-svg {
+  filter: none;
+}
+.lite .paint-hud {
+  backdrop-filter: none;
+  background: var(--paper);
+}

@@ -1,5 +1,6 @@
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource-variable/instrument-sans';
+import './device.js';
 import './styles/base.css';
 import './styles/sections.css';
 import './styles/contact.css';

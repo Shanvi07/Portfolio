@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PAINTS, createBrush, placeBrush } from './brush.js';
 import { PLAN } from './plan.js';
+import { lite } from '../device.js';
 import { buildLetters, showLetters, strokePoint, strokeLength } from './letters.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +13,14 @@ const BRUSH_SIZE = 0.6; // overall brush size; 1 = 104px long
 const brushScale = (s = 1) => BRUSH_SIZE * s * (small() ? 0.7 : 1);
 const HIDDEN = 'inset(0 100% 0 0)';
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+// On phones nothing waits for a brush: brush-painted letters are ink-drawn instead,
+// and painted blocks are revealed by a single smooth wipe.
+function liteSpec(spec) {
+  if (!lite || spec.ink || spec.rise) return spec;
+  if (spec.letters) return { ...spec, letters: undefined, ink: spec.letters, speed: 0.8 };
+  return { ...spec, wipe: true };
+}
 
 // ---------- Measuring ----------
 
@@ -121,7 +130,8 @@ export function createPainter({ lenis } = {}) {
       const root = document.querySelector(section.section);
       if (!root) continue;
       const sectionItems = [];
-      for (const spec of section.items) {
+      for (const raw of section.items) {
+        const spec = liteSpec(raw);
         root.querySelectorAll(spec.s).forEach((el) => {
           sectionItems.push({ el, spec, done: false, deps: [] });
         });
@@ -218,18 +228,18 @@ export function createPainter({ lenis } = {}) {
   }
 
   function repaintSection(s) {
-    // bring back any brushes the finale put away
+    // bring back any brushes the finale put away; brushes still at work are left alone
     brushes.forEach((b) => {
-      gsap.killTweensOf(b);
       gsap.set(b.el, { opacity: 1 });
+      if (b.busy) return;
+      gsap.killTweensOf(b);
+      b.awayTween = null;
       b.rot = 18;
       b.svg.style.rotate = '';
-      if (!b.busy) {
-        b.x = window.scrollX + window.innerWidth + 60;
-        b.y = window.scrollY + window.innerHeight * 0.4;
-        b.away = true;
-        placeBrush(b);
-      }
+      b.x = window.scrollX + window.innerWidth + 60;
+      b.y = window.scrollY + window.innerHeight * 0.4;
+      b.away = true;
+      placeBrush(b);
     });
     s.list.forEach(resetItem);
     done -= s.list.length;
@@ -238,7 +248,7 @@ export function createPainter({ lenis } = {}) {
   }
 
   // Ink drawing and rise need no brush; everything else waits for a free brush.
-  const needsBrush = (it) => !(it.spec.ink || it.spec.rise);
+  const needsBrush = (it) => !(it.spec.ink || it.spec.rise || it.spec.wipe);
   const ready = (it) => it.deps.every((d) => d.done);
 
   function nextReady() {
@@ -265,10 +275,15 @@ export function createPainter({ lenis } = {}) {
     updateHud();
   }
 
-  const tween = (target, vars) => new Promise((resolve) => gsap.to(target, { ...vars, onComplete: resolve }));
+  // Resolve when a tween ends for any reason, so an interrupted move can never leave a brush waiting forever.
+  const tween = (target, vars) =>
+    new Promise((resolve) => gsap.to(target, { ...vars, onComplete: resolve, onInterrupt: resolve }));
   const wait = (seconds) => new Promise((resolve) => gsap.delayedCall(seconds, resolve));
 
   function move(b, x, y, duration, ease) {
+    // a brush that was about to leave the screen has a new job: cancel the exit
+    b.awayTween?.kill();
+    b.awayTween = null;
     b.away = false;
     return tween(b, { x, y, duration, ease, overwrite: 'auto', onUpdate: () => placeBrush(b) });
   }
@@ -276,7 +291,7 @@ export function createPainter({ lenis } = {}) {
   function sendAway(b) {
     if (b.away) return;
     b.away = true;
-    gsap.to(b, {
+    b.awayTween = gsap.to(b, {
       x: window.scrollX + window.innerWidth + 80,
       y: b.y - 60,
       duration: 0.7,
@@ -315,11 +330,28 @@ export function createPainter({ lenis } = {}) {
     if (myRun !== run) return;
     if (it.model && it.spec.ink) {
       await inkLetters(it, myRun);
+    } else if (it.spec.wipe) {
+      await wipe(it, myRun);
     } else {
       startCounter(it);
       await tween(it.el, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' });
     }
     complete(it, myRun);
+  }
+
+  // Phones: the block is uncovered left to right in one sweep, like a single brush pass.
+  async function wipe(it, myRun) {
+    const { spec, el } = it;
+    if (spec.drop) await dropIn(el.closest('[data-drop]'));
+    if (myRun !== run) return;
+    startCounter(it);
+    const st = { p: 0 };
+    await tween(st, {
+      p: 100,
+      duration: spec.mode === 'box' ? 0.9 : 0.6,
+      ease: 'power2.inOut',
+      onUpdate: () => (el.style.clipPath = `inset(0 ${(100 - st.p).toFixed(2)}% 0 0)`),
+    });
   }
 
   // Each letter draws its own strokes like a pen, letters slightly staggered.
@@ -518,7 +550,7 @@ export function createPainter({ lenis } = {}) {
   function replay() {
     gsap.globalTimeline.getChildren(true, true, false).forEach((t) => t.kill());
     if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, behavior: 'instant' });
     start();
   }
 

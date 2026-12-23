@@ -2,6 +2,7 @@
 // The real text stays in the page (for screen readers and search) but turns transparent.
 // Each SVG letter is revealed through a mask made of its traced strokes.
 import data from '../data/strokes.json';
+import { lite } from '../device.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 let uid = 0;
@@ -68,7 +69,8 @@ export function buildLetters(el, styleKey) {
     make('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.035', numOctaves: '2', seed: String(uid) }),
     make('feDisplacementMap', { in: 'SourceGraphic', scale: '55' })
   );
-  defs.append(filter);
+  // The rough ink edge is the heaviest effect for a phone to redraw, so phones draw clean strokes.
+  if (!lite) defs.append(filter);
   svg.append(defs);
 
   const letters = chars.map(({ ch, rect }) => {
@@ -78,7 +80,7 @@ export function buildLetters(el, styleKey) {
     const ty = rect.top - box.top + base;
     const group = make('g', { transform: `translate(${tx} ${ty}) scale(${scale} ${-scale})` });
     const mask = make('mask', { id, maskUnits: 'userSpaceOnUse', x: -500, y: -800, width: g.adv + 1000, height: 2600 });
-    const strokeGroup = make('g', { filter: `url(#${rough})` });
+    const strokeGroup = make('g', lite ? {} : { filter: `url(#${rough})` });
     const strokes = g.strokes.map((pts) => {
       let d = `M${pts[0]} ${pts[1]}`;
       for (let i = 2; i < pts.length; i += 2) d += `L${pts[i]} ${pts[i + 1]}`;

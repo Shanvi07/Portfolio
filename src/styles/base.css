@@ -339,3 +339,9 @@ ol {
   opacity: 1;
   transform: none;
 }
+
+/* Phones: a solid nav instead of a blurred one, which is costly to redraw while scrolling. */
+.lite .nav {
+  backdrop-filter: none;
+  background: rgb(var(--page-rgb) / 0.97);
+}
