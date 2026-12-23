@@ -1,0 +1,246 @@
+:root {
+  /* Colours */
+  --cream: #f3e9da;
+  --cream-deep: #eaddc8;
+  --paper: #fffbf4;
+  --sage: #9da898;
+  --sage-deep: #5e6b5a;
+  --burgundy: #790b13;
+  --burgundy-dark: #5c0810;
+  --ink: #2b1416;
+
+  /* Fonts: one display face, one text face, from the same grotesque family tree */
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  /* Type scale */
+  --fs-label: 11px;
+  --fs-small: 14px;
+  --fs-body: 16px;
+  --fs-lead: clamp(18px, 1.6vw, 21px);
+  --fs-h3: 22px;
+  --fs-h2: clamp(40px, 5.2vw, 72px);
+  --fs-h1: clamp(60px, 8.4vw, 120px);
+
+  --wrap: 1180px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(43, 20, 22, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+/* Small spaced capitals, e.g. "— FULL STACK DEVELOPER" */
+.label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  margin-bottom: 14px;
+}
+.label-dark {
+  color: var(--ink);
+}
+
+.heading {
+  font-size: var(--fs-h2);
+  color: var(--burgundy);
+  margin-bottom: 28px;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  max-width: 34ch;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: var(--sage-deep);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--burgundy);
+  font: 600 14px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+}
+.btn-primary {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+.btn-primary .btn-arrow {
+  background: var(--cream);
+  color: var(--burgundy);
+}
+.btn-primary:hover {
+  background: var(--burgundy-dark);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--burgundy);
+}
+.btn-outline .btn-arrow {
+  background: var(--burgundy);
+  color: var(--cream);
+}
+.btn-outline:hover {
+  background: rgba(121, 11, 19, 0.06);
+}
+.btn-sm {
+  padding: 6px 16px;
+  font-size: 13px;
+}
+.btn-sm .btn-arrow {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px var(--gutter);
+  background: rgba(243, 233, 218, 0.88);
+  backdrop-filter: blur(8px);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--burgundy);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+}
+.nav-links a:hover {
+  color: var(--burgundy);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px var(--gutter);
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: var(--fs-small);
+}
+.footer a {
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+}

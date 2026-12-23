@@ -1,0 +1,65 @@
+{
+  "stats": [
+    { "value": "3", "label": "Internships" },
+    { "value": "3", "label": "Live apps" },
+    { "value": "8.8", "label": "CGPA" }
+  ],
+  "skills": [
+    { "group": "Frontend", "items": ["React.js", "JavaScript", "Tailwind CSS", "GSAP", "Material UI", "Chart.js", "D3.js"] },
+    { "group": "Backend", "items": ["Node.js", "Express.js", "MongoDB", "REST APIs", "JWT", "OAuth 2.0"] },
+    { "group": "Also", "items": ["Python", "Java", "C/C++", "SQL", "Git", "Docker", "Linux", "LangChain"] }
+  ],
+  "projects": [
+    {
+      "slug": "tunella",
+      "name": "Tunella",
+      "type": "Full-stack web app",
+      "year": "",
+      "line": "Moves and shares playlists between Spotify and YouTube Music.",
+      "result": "",
+      "tech": ["React", "MongoDB", "OAuth 2.0", "Spotify API", "YouTube API"],
+      "demo": "https://tunella.vercel.app/",
+      "github": "https://github.com/Shanvi07/tunella-frontend",
+      "mockup": "playlist"
+    },
+    {
+      "slug": "trolla",
+      "name": "Trolla",
+      "type": "Freight platform",
+      "year": "",
+      "line": "A freight transport site with secure sign-up, login and contact forms.",
+      "result": "",
+      "tech": ["Node.js", "Express", "EJS", "MongoDB", "JWT"],
+      "demo": "https://trolla.onrender.com/",
+      "github": "https://github.com/Shanvi07/trolla",
+      "mockup": "freight"
+    },
+    {
+      "slug": "starbucks-redesign",
+      "name": "Starbucks redesign",
+      "type": "Hackathon · Reimagine",
+      "year": "",
+      "line": "A mobile-first landing page redesign with smooth scroll animations.",
+      "result": "",
+      "tech": ["HTML", "Tailwind CSS", "GSAP", "Locomotive Scroll"],
+      "demo": "https://shanvi07.github.io/shanvi-pandey.github.io-starbucks-/",
+      "github": "https://github.com/Shanvi07/shanvi-pandey.github.io-starbucks-",
+      "mockup": "coffee"
+    }
+  ],
+  "journey": [
+    { "when": "May – Jul 2025", "title": "React Developer Intern", "where": "Comport", "line": "Shipped 5+ React features wired to REST APIs, including mobile-number login." },
+    { "when": "Jan 2025", "title": "Grand Finalist", "where": "NEC, E-Cell IIT Bombay", "line": "Reached the national final of the Entrepreneurship Challenge." },
+    { "when": "Aug – Sep 2024", "title": "Cybersecurity Virtual Intern", "where": "Cisco", "line": "Network security and threat detection with Wireshark and Nessus." },
+    { "when": "Aug 2024", "title": "Smart India Hackathon", "where": "Participant", "line": "Competed against 75+ teams." },
+    { "when": "Jul 2024", "title": "Workshop Organiser", "where": "LNCTS", "line": "Ran hands-on coding workshops for 50+ students." },
+    { "when": "Jun – Jul 2024", "title": "Research Intern", "where": "LNCTS", "line": "Compared SVM, decision tree and neural network models for heart disease classification." },
+    { "when": "2022 – 2026", "title": "B.Tech, Computer Science", "where": "LNCTS, Bhopal", "line": "CGPA 8.8 / 10." }
+  ],
+  "contact": {
+    "email": "pandey07shanvi@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/shanvi-pandey/",
+    "github": "https://github.com/Shanvi07",
+    "formspree": "https://formspree.io/f/YOUR_FORM_ID"
+  }
+}

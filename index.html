@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shanvi Pandey · Full stack developer</title>
+    <meta name="description" content="Shanvi Pandey is a full stack developer from Bhopal who builds React and Node.js apps with secure logins and clean APIs." />
+    <meta name="author" content="Shanvi Pandey" />
+    <meta name="theme-color" content="#F3E9DA" />
+    <meta property="og:title" content="Shanvi Pandey · Full stack developer" />
+    <meta property="og:description" content="React and Node.js developer. Projects, journey and contact." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <a class="nav-logo" href="#top" aria-label="Back to top">SP.</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-outline btn-sm" href="/Shanvi_Pandey_Resume.pdf" download>Résumé</a>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero-text">
+          <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Open to work · React / Full-stack · Bhopal</span>
+          <p class="label">— Full stack developer</p>
+          <h1 class="hero-name">Shanvi<br />Pandey.</h1>
+          <p class="hero-intro">I build React and Node.js apps with secure logins, clean APIs and interfaces that feel smooth to use.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">See projects <span class="btn-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <ul class="stats" id="stats"></ul>
+        </div>
+
+        <figure class="print">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="/images/shanvi.webp" alt="Portrait of Shanvi Pandey" width="941" height="1672" />
+        </figure>
+
+        <p class="hero-word" aria-hidden="true">Portfolio</p>
+      </section>
+
+      <!-- About and skills -->
+      <section class="section about" id="about">
+        <div class="wrap about-grid">
+          <div>
+            <p class="label">— About</p>
+            <h2 class="heading">Hi, I'm Shanvi.</h2>
+            <p class="lead">I'm a 2026 Computer Science graduate from LNCTS, Bhopal. I like turning designs into fast, responsive React interfaces and building the Node.js and MongoDB backends behind them.</p>
+            <p class="muted">At Comport I shipped features to real users. Outside work I build full-stack apps, take part in hackathons and run coding workshops.</p>
+          </div>
+          <div class="skills" id="skills"></div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section projects" id="projects">
+        <div class="wrap">
+          <p class="label label-dark">— Selected work</p>
+          <h2 class="heading">Projects</h2>
+          <div class="project-grid" id="project-grid"></div>
+        </div>
+      </section>
+
+      <!-- Sketch to live -->
+      <section class="section sketch" id="sketch">
+        <div class="wrap">
+          <p class="label">— Process</p>
+          <h2 class="heading">From sketch. To live.</h2>
+          <p class="muted sketch-hint">Drag the handle to compare.</p>
+          <div class="compare" id="compare">
+            <div class="compare-layer compare-live" id="compare-live"></div>
+            <div class="compare-layer compare-sketch" id="compare-sketch"></div>
+            <span class="compare-line" aria-hidden="true"></span>
+            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare sketch and live design" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Journey -->
+      <section class="section journey" id="journey">
+        <div class="wrap">
+          <p class="label">— Experience and milestones</p>
+          <h2 class="heading">Journey</h2>
+          <ol class="notebook" id="journey-list"></ol>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="label">— Contact</p>
+            <h2 class="heading">Let's talk.</h2>
+            <ul class="contact-rows">
+              <li>
+                <span class="contact-key">Email</span>
+                <a id="email-link" href="#"></a>
+                <button class="copy-btn" id="copy-email" type="button">Copy</button>
+              </li>
+              <li>
+                <span class="contact-key">LinkedIn</span>
+                <a id="linkedin-link" href="#" target="_blank" rel="noopener">in/shanvi-pandey</a>
+              </li>
+              <li>
+                <span class="contact-key">GitHub</span>
+                <a id="github-link" href="#" target="_blank" rel="noopener">Shanvi07</a>
+              </li>
+            </ul>
+            <a class="btn btn-primary" href="/Shanvi_Pandey_Resume.pdf" download>Download résumé <span class="btn-arrow" aria-hidden="true">↓</span></a>
+          </div>
+
+          <form class="contact-form" id="contact-form" method="POST">
+            <label>Name<input name="name" type="text" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Message<textarea name="message" rows="4" required></textarea></label>
+            <button class="btn btn-primary" type="submit">Send message <span class="btn-arrow" aria-hidden="true">→</span></button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </div>
+
+        <div class="wrap">
+          <div class="built-card">
+            <div>
+              <p class="built-title">Built live.</p>
+              <p class="muted">This page paints itself. Watch it again.</p>
+            </div>
+            <button class="btn btn-outline" id="replay" type="button">Replay <span class="btn-arrow" aria-hidden="true">↺</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Shanvi Pandey</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
