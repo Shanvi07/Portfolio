@@ -34,32 +34,3 @@ const drawings = {
 };
 
 export const mockup = (name) => frame(drawings[name] || '');
-
-// The "From sketch. To live." scene: same layout, drawn two ways.
-export function sketchScene(mode) {
-  const live = mode === 'live';
-  const ink = live ? '#2B1416' : '#790B13';
-  const fill = (c) => (live ? c : 'none');
-  const dash = live ? '' : 'stroke-dasharray="5 4"';
-  const stroke = live ? 'none' : ink;
-  return `
-<svg viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="960" height="420" fill="${live ? '#F3E9DA' : '#FFFBF4'}"/>
-  ${live ? '' : Array.from({ length: 14 }, (_, i) => `<path d="M0 ${i * 30 + 15}H960" stroke="#E6D8C3" stroke-width="1"/>`).join('')}
-  <rect x="60" y="60" width="200" height="22" rx="11" fill="${fill('#EADDC8')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <rect x="60" y="110" width="330" height="56" rx="6" fill="${fill(ink)}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <rect x="60" y="180" width="270" height="56" rx="6" fill="${fill(ink)}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <rect x="60" y="260" width="360" height="12" rx="6" fill="${fill('#5E6B5A')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <rect x="60" y="282" width="280" height="12" rx="6" fill="${fill('#5E6B5A')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <rect x="60" y="320" width="150" height="40" rx="20" fill="${fill('#790B13')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  <g transform="rotate(3 740 210)">
-    <rect x="620" y="60" width="240" height="300" fill="${fill('#FFFBF4')}" stroke="${live ? 'none' : ink}" ${dash} stroke-width="2"/>
-    <rect x="636" y="76" width="208" height="240" fill="${fill('#9DA898')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-    <circle cx="740" cy="170" r="44" fill="${fill('#E7C3A6')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-    <path d="M660 316c10-50 40-70 80-70s70 20 80 70" fill="${fill('#D9CBB7')}" stroke="${stroke}" ${dash} stroke-width="2"/>
-    <rect x="705" y="48" width="70" height="20" fill="${live ? 'rgba(157,168,152,.7)' : 'none'}" stroke="${stroke}" ${dash} stroke-width="2"/>
-  </g>
-  ${live ? '' : `<text x="60" y="400" fill="${ink}" font-family="Instrument Sans, sans-serif" font-size="16" letter-spacing="3">WIREFRAME · V1</text>`}
-  ${live ? `<text x="60" y="400" fill="#5E6B5A" font-family="Instrument Sans, sans-serif" font-size="16" letter-spacing="3">LIVE · V1</text>` : ''}
-</svg>`;
-}

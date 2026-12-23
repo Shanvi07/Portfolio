@@ -32,7 +32,7 @@ body {
   top: -102px;
   max-width: none; /* the global svg rule would squash it to its 0px-wide parent */
   transform-origin: 8px 102px;
-  filter: drop-shadow(1px 2px 1.5px rgba(43, 20, 22, 0.14));
+  filter: drop-shadow(1px 2px 1.5px rgb(var(--shadow-rgb) / 0.14));
 }
 
 /* Status bar */
@@ -45,11 +45,11 @@ body {
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 14px;
-  border: 1px solid rgba(43, 20, 22, 0.12);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
   border-radius: 999px;
-  background: rgba(255, 251, 244, 0.92);
+  background: rgb(var(--paper-rgb) / 0.92);
   backdrop-filter: blur(6px);
-  box-shadow: 0 6px 18px rgba(43, 20, 22, 0.08);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.08);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink);
@@ -58,7 +58,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--burgundy);
+  background: var(--fill);
   animation: hud-pulse 1s ease-in-out infinite;
 }
 .paint-hud.is-idle .hud-dot {
@@ -71,7 +71,7 @@ body {
 }
 .hud-btn {
   padding: 4px 10px;
-  border: 1px solid rgba(43, 20, 22, 0.16);
+  border: 1px solid rgb(var(--ink-rgb) / 0.16);
   border-radius: 999px;
   background: transparent;
   font: 500 12px var(--font-body);

@@ -110,6 +110,7 @@ export function createPainter({ lenis } = {}) {
   let items = [];
   let queue = [];
   let triggers = [];
+  let repeats = [];
   let done = 0;
   let run = 0; // bumps on replay/skip so old animations stop
   let finished = false;
@@ -136,25 +137,27 @@ export function createPainter({ lenis } = {}) {
     }
   }
 
-  function hideAll() {
-    for (const it of items) {
-      it.done = false;
-      it.el.classList.remove('painted');
-      // Three ways in: letters (ink or brush) get fresh SVG letters,
-      // "rise" items fade up, and brush-painted items start fully clipped.
-      const style = it.spec.ink || it.spec.letters;
-      it.model = style ? buildLetters(it.el, style) : null;
-      if (it.spec.rise) {
-        it.el.style.clipPath = '';
-        gsap.set(it.el, { opacity: 0, y: 22 });
-      } else {
-        it.el.style.clipPath = it.model ? '' : HIDDEN;
-      }
-      if (it.spec.count) {
-        const n = it.el.querySelector('[data-count]');
-        if (n) n.textContent = '0';
-      }
+  // Back to the unpainted state: letters get fresh SVG letters,
+  // "rise" items wait to fade up, and brush-painted items start fully clipped.
+  function resetItem(it) {
+    it.done = false;
+    it.el.classList.remove('painted');
+    const style = it.spec.ink || it.spec.letters;
+    it.model = style ? buildLetters(it.el, style) : null;
+    if (it.spec.rise) {
+      it.el.style.clipPath = '';
+      gsap.set(it.el, { opacity: 0, y: 22 });
+    } else {
+      it.el.style.clipPath = it.model ? '' : HIDDEN;
     }
+    if (it.spec.count) {
+      const n = it.el.querySelector('[data-count]');
+      if (n) n.textContent = '0';
+    }
+  }
+
+  function hideAll() {
+    items.forEach(resetItem);
     document.querySelectorAll('[data-drop]').forEach((el) => gsap.set(el, { opacity: 0 }));
   }
 
@@ -177,19 +180,61 @@ export function createPainter({ lenis } = {}) {
 
   function armTriggers() {
     triggers.forEach((t) => t.kill());
+    repeats.forEach((t) => t.kill());
     triggers = PLAN.filter((s) => s.root).map((s) =>
       ScrollTrigger.create({
         trigger: s.root,
         start: 'top 80%',
         once: true,
-        onEnter: () => {
-          let k = 0;
-          for (const it of s.list) if (!needsBrush(it)) it.delay = (it.spec.delay ?? 0) + k++ * 0.08;
-          queue.push(...s.list.filter((it) => !it.done));
-          pump();
-        },
+        onEnter: () => queueSection(s),
       })
     );
+    // Sections marked "repeat" paint again each time they come back into view,
+    // once the visitor has fully left them and the last painting has finished.
+    repeats = PLAN.filter((s) => s.root && s.repeat).map((s) => {
+      let left = false;
+      const back = () => {
+        if (!left || !s.list.every((it) => it.done)) return;
+        left = false;
+        repaintSection(s);
+      };
+      return ScrollTrigger.create({
+        trigger: s.root,
+        start: 'top 80%',
+        end: 'bottom 20%',
+        onLeave: () => (left = true),
+        onLeaveBack: () => (left = true),
+        onEnter: back,
+        onEnterBack: back,
+      });
+    });
+  }
+
+  function queueSection(s) {
+    let k = 0;
+    for (const it of s.list) if (!needsBrush(it)) it.delay = (it.spec.delay ?? 0) + k++ * 0.08;
+    queue.push(...s.list.filter((it) => !it.done));
+    pump();
+  }
+
+  function repaintSection(s) {
+    // bring back any brushes the finale put away
+    brushes.forEach((b) => {
+      gsap.killTweensOf(b);
+      gsap.set(b.el, { opacity: 1 });
+      b.rot = 18;
+      b.svg.style.rotate = '';
+      if (!b.busy) {
+        b.x = window.scrollX + window.innerWidth + 60;
+        b.y = window.scrollY + window.innerHeight * 0.4;
+        b.away = true;
+        placeBrush(b);
+      }
+    });
+    s.list.forEach(resetItem);
+    done -= s.list.length;
+    finished = false;
+    queueSection(s);
   }
 
   // Ink drawing and rise need no brush; everything else waits for a free brush.
@@ -515,7 +560,22 @@ export function createPainter({ lenis } = {}) {
     hud.querySelector('[data-skip]').hidden = finished;
   }
 
-  // Letters are placed from measurements, so redraw them if the width changes.
+  // Letters are drawn from measurements and the current text colour,
+  // so redraw them when the width or the theme changes.
+  function redrawLetters() {
+    for (const it of items) {
+      if (!it.model) continue;
+      const model = buildLetters(it.el, it.spec.letters || it.spec.ink);
+      if (!model) {
+        // Couldn't redraw: drop the drawing and show the real text instead.
+        it.model = null;
+        continue;
+      }
+      it.model = model;
+      if (it.done) showLetters(model);
+    }
+  }
+
   let lastWidth = window.innerWidth;
   let resizeTimer;
   window.addEventListener('resize', () => {
@@ -523,13 +583,10 @@ export function createPainter({ lenis } = {}) {
     resizeTimer = setTimeout(() => {
       if (window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
-      for (const it of items) {
-        if (!it.model) continue;
-        it.model = buildLetters(it.el, it.spec.letters) || it.model;
-        if (it.done) showLetters(it.model);
-      }
+      redrawLetters();
     }, 200);
   });
+  document.addEventListener('themechange', redrawLetters);
 
   collect();
   start();

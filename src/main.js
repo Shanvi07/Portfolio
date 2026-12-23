@@ -2,9 +2,12 @@ import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource-variable/instrument-sans';
 import './styles/base.css';
 import './styles/sections.css';
+import './styles/contact.css';
 import site from './data/site.json';
-import { mockup, sketchScene } from './mockups.js';
+import { mockup } from './mockups.js';
 import { startMotion } from './motion.js';
+import { setupContact } from './contact.js';
+import { setupTheme } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -41,13 +44,14 @@ $('project-grid').innerHTML = site.projects
         <span>${p.type}</span>
         ${p.year ? `<span>${p.year}</span>` : ''}
       </div>
-      <h3 class="card-title">${p.name}</h3>
+      <h3 class="card-title"><a href="/project.html?p=${p.slug}">${p.name}</a></h3>
       <p class="card-line">${p.line}</p>
       ${p.result ? `<p class="card-result">${p.result}</p>` : ''}
       <ul class="card-tech">${p.tech.map((t) => `<li>${t}</li>`).join('')}</ul>
       <div class="card-links">
         <a class="btn btn-primary btn-sm" href="${p.demo}" target="_blank" rel="noopener">Live demo <span class="btn-arrow" aria-hidden="true">↗</span></a>
         <a class="btn btn-outline btn-sm" href="${p.github}" target="_blank" rel="noopener">GitHub</a>
+        <a class="card-more" href="/project.html?p=${p.slug}">Details <span aria-hidden="true">→</span></a>
       </div>
     </article>`
   )
@@ -67,55 +71,40 @@ $('journey-list').innerHTML = site.journey
   )
   .join('');
 
-// Sketch-to-live slider
-$('compare-sketch').innerHTML = sketchScene('sketch');
-$('compare-live').innerHTML = sketchScene('live');
-const compare = $('compare');
-const range = $('compare-range');
-const setPos = () => compare.style.setProperty('--pos', `${range.value}%`);
-range.addEventListener('input', setPos);
-setPos();
+// Currently learning
+$('learning-list').innerHTML = site.learning
+  .map(
+    (l) => `
+    <li class="learn">
+      <span class="learn-tag"><span class="learn-dot" aria-hidden="true"></span>${l.tag}</span>
+      <h3 class="learn-name">${l.name}</h3>
+      <p class="learn-line">${l.line}</p>
+    </li>`
+  )
+  .join('');
 
 // Contact
-const { email, linkedin, github, formspree } = site.contact;
-$('email-link').href = `mailto:${email}`;
-$('email-link').textContent = email;
-$('linkedin-link').href = linkedin;
-$('github-link').href = github;
+setupContact(site.contact);
 
-$('copy-email').addEventListener('click', async (e) => {
-  const btn = e.currentTarget;
-  try {
-    await navigator.clipboard.writeText(email);
-    btn.textContent = 'Copied';
-  } catch {
-    btn.textContent = 'Press Ctrl+C';
-  }
-  setTimeout(() => (btn.textContent = 'Copy'), 1800);
-});
+// Phones: a small "Hire me" button once the hero's own button has scrolled away,
+// hidden again when Contact is in view.
+const pill = $('hire-pill');
+const seen = { hero: true, contact: false };
+const updatePill = () => {
+  const show = !seen.hero && !seen.contact;
+  pill.classList.toggle('show', show);
+  pill.setAttribute('aria-hidden', String(!show));
+  pill.tabIndex = show ? 0 : -1;
+};
+const watch = (el, key) =>
+  new IntersectionObserver(([e]) => {
+    seen[key] = e.isIntersecting;
+    updatePill();
+  }).observe(el);
+watch(document.querySelector('.hero-actions'), 'hero');
+watch($('contact'), 'contact');
 
-const form = $('contact-form');
-const status = $('form-status');
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (formspree.includes('YOUR_FORM_ID')) {
-    status.textContent = 'The form is not connected yet. Please email me instead.';
-    return;
-  }
-  status.textContent = 'Sending…';
-  try {
-    const res = await fetch(formspree, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error();
-    form.reset();
-    status.textContent = 'Thanks! I will get back to you soon.';
-  } catch {
-    status.textContent = 'Something went wrong. Please email me instead.';
-  }
-});
+setupTheme();
 
 $('year').textContent = new Date().getFullYear();
 

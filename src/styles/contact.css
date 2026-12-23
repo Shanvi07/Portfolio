@@ -1,0 +1,410 @@
+/* ---------- Local time line ---------- */
+.talk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -12px 0 20px;
+  font-size: var(--fs-small);
+  color: var(--sage-deep);
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f8a4a;
+  box-shadow: 0 0 0 0 rgba(79, 138, 74, 0.45);
+  animation: status-pulse 2.4s ease-out infinite;
+}
+.talk-status.is-night .status-dot {
+  background: var(--sage);
+  animation: none;
+}
+@keyframes status-pulse {
+  70% {
+    box-shadow: 0 0 0 7px rgba(79, 138, 74, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 138, 74, 0);
+  }
+}
+
+/* ---------- Résumé card ---------- */
+.resume-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 380px;
+  padding: 14px 14px 14px 16px;
+  border: 1.5px solid var(--burgundy);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.resume-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(var(--accent-rgb) / 0.12);
+}
+
+/* a tiny drawn page that lifts and tilts on hover */
+.resume-sheet {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 38px;
+  height: 48px;
+  padding: 8px 7px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(var(--shadow-rgb) / 0.15), 3px 3px 0 var(--cream-deep);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.resume-sheet i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--sage);
+}
+.resume-sheet i:first-child {
+  width: 70%;
+  background: var(--fill);
+}
+.resume-sheet i:nth-child(3) {
+  width: 80%;
+}
+.resume-sheet i:last-child {
+  width: 55%;
+}
+.resume-card:hover .resume-sheet {
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+.resume-text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+}
+.resume-title {
+  font-weight: 600;
+}
+.resume-meta {
+  font-size: 12px;
+  color: var(--sage-deep);
+}
+
+.resume-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--fill);
+}
+.resume-icon svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.resume-card:hover .icon-arrow {
+  animation: nudge 0.9s ease-in-out infinite;
+}
+.icon-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.resume-card.is-saving .icon-arrow {
+  animation: drop 0.6s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+.resume-card.is-done .icon-arrow {
+  opacity: 0;
+}
+.resume-card.is-done .icon-check path {
+  transition: stroke-dashoffset 0.45s ease;
+  stroke-dashoffset: 0;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes drop {
+  to {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Form ---------- */
+.contact-panel {
+  min-height: 100%;
+}
+.topics {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.topics legend {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.contact-form .topic {
+  display: inline-flex;
+  font-weight: 500;
+  cursor: pointer;
+}
+.topic input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.topic span {
+  padding: 7px 14px;
+  border: 1px solid rgb(var(--ink-rgb) / 0.18);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 13px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.topic:hover span {
+  border-color: var(--burgundy);
+}
+.topic input:checked + span {
+  border-color: var(--burgundy);
+  background: var(--fill);
+  color: var(--on-fill);
+  transform: translateY(-1px);
+}
+.topic input:focus-visible + span {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
+
+.field-error {
+  min-height: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--burgundy);
+}
+.field-error:empty {
+  display: none;
+}
+.contact-form [aria-invalid] {
+  border-color: var(--burgundy);
+  background: var(--error-bg);
+}
+
+.form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.char-count {
+  font-size: 12px;
+  color: var(--sage-deep);
+}
+.send-btn .btn-arrow {
+  transition: transform 0.3s ease;
+}
+.send-btn:hover .btn-arrow {
+  transform: translateX(3px) rotate(-12deg);
+}
+.send-btn.is-sending .btn-arrow {
+  animation: fly 0.7s ease-in forwards;
+}
+.send-btn:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+@keyframes fly {
+  to {
+    transform: translate(40px, -24px) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Sent state ---------- */
+.form-sent {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 56px 28px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 18px 40px rgb(var(--shadow-rgb) / 0.08);
+  text-align: center;
+}
+.form-sent[hidden] {
+  display: none;
+}
+.sent-check {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  fill: none;
+  stroke: var(--burgundy);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sent-check circle,
+.sent-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.form-sent.play circle {
+  animation: ink 0.7s ease forwards;
+}
+.form-sent.play path {
+  animation: ink 0.45s ease 0.55s forwards;
+}
+@keyframes ink {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.sent-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85, 'opsz' 96;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--burgundy);
+}
+.form-sent .btn {
+  margin-top: 12px;
+}
+
+/* ---------- Project card links ---------- */
+.card-title a {
+  text-decoration: none;
+}
+.card-title a:hover {
+  color: var(--burgundy);
+}
+.card-more {
+  align-self: center;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--burgundy);
+  text-decoration: none;
+}
+.card-more span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.card-more:hover span {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .resume-card:hover .icon-arrow {
+    animation: none;
+  }
+}
+
+/* ---------- Sage tint for the message area ---------- */
+.contact-form,
+.form-sent {
+  --tint: var(--tint-sage); /* sage softened into the page */
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(var(--sage-deep-rgb) / 0.25);
+  background: var(--tint);
+}
+/* a sage band across the top, like a note card */
+.contact-form::before,
+.form-sent::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--sage);
+}
+.contact-form input,
+.contact-form textarea {
+  border-color: rgb(var(--sage-deep-rgb) / 0.3);
+  background: var(--paper);
+}
+.topic span {
+  border-color: rgb(var(--sage-deep-rgb) / 0.35);
+  background: var(--paper);
+}
+.contact-form [aria-invalid] {
+  background: var(--error-bg);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  box-shadow: 0 0 0 3px rgb(var(--sage-rgb) / 0.45);
+}
+.built-card {
+  background: rgb(var(--sage-rgb) / 0.14);
+}
+
+/* ---------- "Hire me" button on phones ---------- */
+.hire-pill {
+  display: none;
+}
+@media (max-width: 620px) {
+  .hire-pill {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--on-fill);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgb(var(--accent-rgb) / 0.3);
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .hire-pill.show {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+/* Light theme: the board is the full Projects sage, so keep its small text dark enough */
+:root:not([data-theme='dark']) .contact-form::before,
+:root:not([data-theme='dark']) .form-sent::before {
+  background: var(--sage-deep);
+  opacity: 0.35;
+}
+:root:not([data-theme='dark']) .contact-form,
+:root:not([data-theme='dark']) .form-sent {
+  border-color: rgb(var(--sage-deep-rgb) / 0.35);
+}
+:root:not([data-theme='dark']) .char-count,
+:root:not([data-theme='dark']) .form-status,
+:root:not([data-theme='dark']) .form-sent .muted {
+  color: var(--ink);
+}

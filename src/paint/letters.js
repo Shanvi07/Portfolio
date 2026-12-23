@@ -43,15 +43,19 @@ function baselineOffset(el, firstRect) {
 
 export function buildLetters(el, styleKey) {
   el.querySelector(':scope > .letters')?.remove();
+  // Real text stays visible unless the drawing succeeds. Skip any colour fade
+  // (theme switch) so the colour read below is the final one.
+  el.style.setProperty('transition', 'none', 'important');
+  el.classList.remove('lettered');
   const glyphs = data.styles[styleKey];
   const cs = getComputedStyle(el);
+  if (!glyphs) return el.style.removeProperty('transition'), null;
   const upper = cs.textTransform === 'uppercase';
   const chars = characters(el, upper);
-  if (!chars.length || chars.some((c) => !glyphs[c.ch])) return null; // can't trace: fall back
+  if (!chars.length || chars.some((c) => !glyphs[c.ch])) return el.style.removeProperty('transition'), null; // can't trace: fall back
 
   if (cs.position === 'static') el.style.position = 'relative';
-  const color = el.dataset.ink || cs.color;
-  el.dataset.ink = color;
+  const color = cs.color; // read while the real text is still visible
   const box = el.getBoundingClientRect();
   const scale = parseFloat(cs.fontSize) / data.upm;
   const base = baselineOffset(el, chars[0].rect);
@@ -106,6 +110,8 @@ export function buildLetters(el, styleKey) {
 
   el.append(svg);
   el.classList.add('lettered');
+  el.offsetWidth; // apply the hidden text before fades are allowed again
+  el.style.removeProperty('transition');
   return { svg, letters };
 }
 

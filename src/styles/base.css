@@ -9,6 +9,22 @@
   --burgundy-dark: #5c0810;
   --ink: #2b1416;
 
+  /* Derived colours, so both themes can swap them */
+  --fill: #790b13; /* filled buttons and bars */
+  --fill-hover: #5c0810;
+  --on-fill: #f3e9da; /* text on a filled surface */
+  --rule: #e6d8c3;
+  --error-bg: #fbefe9;
+  --tint-sage: #9da898; /* same sage as Projects */
+  --ink-rgb: 43 20 22;
+  --shadow-rgb: 43 20 22;
+  --accent-rgb: 121 11 19;
+  --sage-rgb: 157 168 152;
+  --sage-deep-rgb: 94 107 90;
+  --page-rgb: 243 233 218;
+  --paper-rgb: 255 251 244;
+  color-scheme: light;
+
   /* Fonts: one display face, one text face, from the same grotesque family tree */
   --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
@@ -27,6 +43,32 @@
   --radius: 14px;
 }
 
+/* Dark theme: cream and a lighter burgundy on deep ink */
+:root[data-theme='dark'] {
+  --cream: #1b1113;
+  --cream-deep: #2b1c1e;
+  --paper: #26181a;
+  --sage: #4a5646;
+  --sage-deep: #b3bdaf;
+  --burgundy: #e0868c;
+  --burgundy-dark: #ea9ca1;
+  --ink: #f3e9da;
+  --fill: #9b1b25;
+  --fill-hover: #b3242f;
+  --on-fill: #f8efe4;
+  --rule: #34242a;
+  --error-bg: #3a1c1f;
+  --tint-sage: #263026;
+  --ink-rgb: 243 233 218;
+  --shadow-rgb: 0 0 0;
+  --accent-rgb: 224 134 140;
+  --sage-rgb: 124 140 118;
+  --sage-deep-rgb: 179 189 175;
+  --page-rgb: 27 17 19;
+  --paper-rgb: 38 24 26;
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -36,7 +78,7 @@
 body {
   margin: 0;
   background-color: var(--cream);
-  background-image: radial-gradient(rgba(43, 20, 22, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--ink-rgb) / 0.09) 1px, transparent 1px);
   background-size: 22px 22px;
   color: var(--ink);
   font-family: var(--font-body);
@@ -144,6 +186,11 @@ ol {
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
+/* smooth swap when the theme changes */
+.theme-anim,
+.theme-anim *:not(.letters *) {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease !important;
+}
 .btn:hover {
   transform: translateY(-1px);
 }
@@ -156,26 +203,30 @@ ol {
   font-size: 15px;
 }
 .btn-primary {
-  background: var(--burgundy);
-  color: var(--cream);
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.btn-primary {
+  border-color: var(--fill);
 }
 .btn-primary .btn-arrow {
-  background: var(--cream);
-  color: var(--burgundy);
+  background: var(--on-fill);
+  color: var(--fill);
 }
 .btn-primary:hover {
-  background: var(--burgundy-dark);
+  border-color: var(--fill-hover);
+  background: var(--fill-hover);
 }
 .btn-outline {
   background: transparent;
   color: var(--burgundy);
 }
 .btn-outline .btn-arrow {
-  background: var(--burgundy);
-  color: var(--cream);
+  background: var(--fill);
+  color: var(--on-fill);
 }
 .btn-outline:hover {
-  background: rgba(121, 11, 19, 0.06);
+  background: rgb(var(--accent-rgb) / 0.06);
 }
 .btn-sm {
   padding: 6px 16px;
@@ -198,7 +249,7 @@ ol {
   justify-content: space-between;
   gap: 24px;
   padding: 14px var(--gutter);
-  background: rgba(243, 233, 218, 0.88);
+  background: rgb(var(--page-rgb) / 0.88);
   backdrop-filter: blur(8px);
 }
 .nav-logo {
@@ -227,8 +278,8 @@ ol {
   display: flex;
   justify-content: space-between;
   padding: 22px var(--gutter);
-  background: var(--burgundy);
-  color: var(--cream);
+  background: var(--fill);
+  color: var(--on-fill);
   font-size: var(--fs-small);
 }
 .footer a {
@@ -239,4 +290,52 @@ ol {
   .nav-links {
     display: none;
   }
+}
+
+/* ---------- Theme toggle ---------- */
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid rgb(var(--ink-rgb) / 0.18);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--burgundy);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.3s;
+}
+.theme-toggle:hover {
+  border-color: var(--burgundy);
+  transform: rotate(-15deg);
+}
+.theme-toggle svg {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.icon-moon {
+  fill: currentColor;
+}
+.icon-sun,
+[data-theme='dark'] .icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+[data-theme='dark'] .icon-sun {
+  opacity: 1;
+  transform: none;
 }

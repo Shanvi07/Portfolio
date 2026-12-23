@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createPainter } from './paint/painter.js';
 import './styles/paint.css';
+import { startWave } from './wave.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,7 @@ export async function startMotion() {
 
   const painter = createPainter({ lenis });
   journeyTimeline();
+  startWave(lenis);
   document.getElementById('replay')?.addEventListener('click', () => painter.replay());
 
   // ?film: the page scrolls itself slowly, handy for screen recordings.

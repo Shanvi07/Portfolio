@@ -1,13 +1,53 @@
 {
   "stats": [
-    { "value": "3", "label": "Internships" },
-    { "value": "3", "label": "Live apps" },
-    { "value": "8.8", "label": "CGPA" }
+    {
+      "value": "3",
+      "label": "Internships"
+    },
+    {
+      "value": "3",
+      "label": "Live apps"
+    },
+    {
+      "value": "8.8",
+      "label": "CGPA"
+    }
   ],
   "skills": [
-    { "group": "Frontend", "items": ["React.js", "JavaScript", "Tailwind CSS", "GSAP", "Material UI", "Chart.js", "D3.js"] },
-    { "group": "Backend", "items": ["Node.js", "Express.js", "MongoDB", "REST APIs", "JWT", "OAuth 2.0"] },
-    { "group": "Also", "items": ["Python", "Java", "C/C++", "SQL", "Git", "Docker", "Linux", "LangChain"] }
+    {
+      "group": "Frontend",
+      "items": [
+        "React.js",
+        "JavaScript",
+        "Tailwind CSS",
+        "GSAP",
+        "Material UI",
+        "Chart.js",
+        "D3.js"
+      ]
+    },
+    {
+      "group": "Backend",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "JWT",
+        "OAuth 2.0"
+      ]
+    },
+    {
+      "group": "Also",
+      "items": [
+        "Python",
+        "Java",
+        "C/C++",
+        "SQL",
+        "Git",
+        "Linux"
+      ]
+    }
   ],
   "projects": [
     {
@@ -17,7 +57,20 @@
       "year": "",
       "line": "Moves and shares playlists between Spotify and YouTube Music.",
       "result": "",
-      "tech": ["React", "MongoDB", "OAuth 2.0", "Spotify API", "YouTube API"],
+      "points": [
+        "Built a full-stack web app that shares and transfers playlists between Spotify and YouTube Music.",
+        "Implemented secure OAuth 2.0 sign-in for both Spotify and YouTube Music accounts.",
+        "Designed a MongoDB-backed backend that stores intermediate playlist data for sharing and export."
+      ],
+      "challenge": "",
+      "learned": "",
+      "tech": [
+        "React",
+        "MongoDB",
+        "OAuth 2.0",
+        "Spotify API",
+        "YouTube API"
+      ],
       "demo": "https://tunella.vercel.app/",
       "github": "https://github.com/Shanvi07/tunella-frontend",
       "mockup": "playlist"
@@ -29,7 +82,20 @@
       "year": "",
       "line": "A freight transport site with secure sign-up, login and contact forms.",
       "result": "",
-      "tech": ["Node.js", "Express", "EJS", "MongoDB", "JWT"],
+      "points": [
+        "Developed a freight transportation platform with server-rendered pages using Express.js and EJS.",
+        "Built secure registration and login with JWT-based authentication.",
+        "Modelled user profiles and contact-form submissions in MongoDB."
+      ],
+      "challenge": "",
+      "learned": "",
+      "tech": [
+        "Node.js",
+        "Express",
+        "EJS",
+        "MongoDB",
+        "JWT"
+      ],
       "demo": "https://trolla.onrender.com/",
       "github": "https://github.com/Shanvi07/trolla",
       "mockup": "freight"
@@ -41,20 +107,93 @@
       "year": "",
       "line": "A mobile-first landing page redesign with smooth scroll animations.",
       "result": "",
-      "tech": ["HTML", "Tailwind CSS", "GSAP", "Locomotive Scroll"],
+      "points": [
+        "Redesigned the Starbucks landing page for the Reimagine Hackathon with a mobile-first, responsive layout.",
+        "Created smooth scrolling and interactive animations with GSAP and Locomotive Scroll."
+      ],
+      "challenge": "",
+      "learned": "",
+      "tech": [
+        "HTML",
+        "Tailwind CSS",
+        "GSAP",
+        "Locomotive Scroll"
+      ],
       "demo": "https://shanvi07.github.io/shanvi-pandey.github.io-starbucks-/",
       "github": "https://github.com/Shanvi07/shanvi-pandey.github.io-starbucks-",
       "mockup": "coffee"
     }
   ],
+  "learning": [
+    {
+      "name": "AI & LLMs",
+      "tag": "AI",
+      "line": "How large language models work, and how to build useful features on top of them."
+    },
+    {
+      "name": "RAG",
+      "tag": "AI",
+      "line": "Retrieval-augmented generation: grounding AI answers in real documents, with LangChain."
+    },
+    {
+      "name": "FastAPI",
+      "tag": "Backend",
+      "line": "Fast, typed Python APIs, a natural fit for serving AI features."
+    },
+    {
+      "name": "PostgreSQL",
+      "tag": "Data",
+      "line": "Relational modelling, joins and indexes, alongside the MongoDB I already use."
+    },
+    {
+      "name": "Docker",
+      "tag": "DevOps",
+      "line": "Packaging apps into containers so they run the same everywhere."
+    }
+  ],
   "journey": [
-    { "when": "May – Jul 2025", "title": "React Developer Intern", "where": "Comport", "line": "Shipped 5+ React features wired to REST APIs, including mobile-number login." },
-    { "when": "Jan 2025", "title": "Grand Finalist", "where": "NEC, E-Cell IIT Bombay", "line": "Reached the national final of the Entrepreneurship Challenge." },
-    { "when": "Aug – Sep 2024", "title": "Cybersecurity Virtual Intern", "where": "Cisco", "line": "Network security and threat detection with Wireshark and Nessus." },
-    { "when": "Aug 2024", "title": "Smart India Hackathon", "where": "Participant", "line": "Competed against 75+ teams." },
-    { "when": "Jul 2024", "title": "Workshop Organiser", "where": "LNCTS", "line": "Ran hands-on coding workshops for 50+ students." },
-    { "when": "Jun – Jul 2024", "title": "Research Intern", "where": "LNCTS", "line": "Compared SVM, decision tree and neural network models for heart disease classification." },
-    { "when": "2022 – 2026", "title": "B.Tech, Computer Science", "where": "LNCTS, Bhopal", "line": "CGPA 8.8 / 10." }
+    {
+      "when": "May – Jul 2025",
+      "title": "React Developer Intern",
+      "where": "Comport",
+      "line": "Shipped 5+ React features wired to REST APIs, including mobile-number login."
+    },
+    {
+      "when": "Jan 2025",
+      "title": "Grand Finalist",
+      "where": "NEC, E-Cell IIT Bombay",
+      "line": "Reached the national final of the Entrepreneurship Challenge."
+    },
+    {
+      "when": "Aug – Sep 2024",
+      "title": "Cybersecurity Virtual Intern",
+      "where": "Cisco",
+      "line": "Network security and threat detection with Wireshark and Nessus."
+    },
+    {
+      "when": "Aug 2024",
+      "title": "Smart India Hackathon",
+      "where": "Participant",
+      "line": "Competed against 75+ teams."
+    },
+    {
+      "when": "Jul 2024",
+      "title": "Workshop Organiser",
+      "where": "LNCTS",
+      "line": "Ran hands-on coding workshops for 50+ students."
+    },
+    {
+      "when": "Jun – Jul 2024",
+      "title": "Research Intern",
+      "where": "LNCTS",
+      "line": "Compared SVM, decision tree and neural network models for heart disease classification."
+    },
+    {
+      "when": "2022 – 2026",
+      "title": "B.Tech, Computer Science",
+      "where": "LNCTS, Bhopal",
+      "line": "CGPA 8.8 / 10."
+    }
   ],
   "contact": {
     "email": "pandey07shanvi@gmail.com",

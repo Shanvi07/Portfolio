@@ -43,6 +43,7 @@ export const PLAN = [
   },
   {
     section: '.projects',
+    repeat: true, // paint again every time the visitor comes back to it
     items: [
       { s: '.projects-bg', mode: 'box', first: true, scale: 1.1, maxRow: 220, speed: 2.8 },
       { s: '.label' },
@@ -51,12 +52,12 @@ export const PLAN = [
     ],
   },
   {
-    section: '.sketch',
+    section: '.currently',
     items: [
       { s: '.label', rise: true },
       { s: '.heading', ink: 'heading' },
-      { s: '.sketch-hint', rise: true },
-      { s: '.compare', rise: true },
+      { s: '.currently-intro', rise: true },
+      { s: '.learn', rise: true },
     ],
   },
   {
@@ -74,8 +75,9 @@ export const PLAN = [
       { s: '.label', rise: true },
       { s: '.heading', ink: 'heading' },
       { s: '.contact-rows li', rise: true },
-      { s: '.contact-cta', rise: true },
-      { s: '.contact-form', rise: true },
+      { s: '.talk-status', rise: true },
+      { s: '.resume-card', rise: true },
+      { s: '.contact-panel', rise: true },
       { s: '.built-card', rise: true },
     ],
   },
